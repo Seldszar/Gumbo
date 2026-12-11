@@ -60,7 +60,7 @@ async function refresh(withNotifications: boolean) {
   stores.followedStreams.set(followedStreams);
 }
 
-async function checkAlaram() {
+async function checkAlarm() {
   if (await browser.alarms.get("refresh")) {
     return;
   }
@@ -113,4 +113,4 @@ browser.tabs.onUpdated.addListener((_, changeInfo) => {
 stores.accessToken.onChange(() => refresh(false));
 stores.settings.onChange(() => refresh(false));
 
-checkAlaram();
+checkAlarm();
