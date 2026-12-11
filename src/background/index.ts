@@ -18,20 +18,19 @@ import {
 } from "./modules/twitch";
 
 async function refresh(withNotifications: boolean) {
-  let currentUser: HelixUser | null = null;
+  const settings = await stores.settings.get();
 
-  let followedStreams: HelixStream[] = [];
-  let filteredStreams: HelixStream[] = [];
+  browser.alarms.create("refresh", {
+    periodInMinutes: settings.general.refreshInterval,
+  });
 
-  let periodInMinutes = 1;
+  if (navigator.onLine) {
+    let currentUser: HelixUser | null = null;
 
-  try {
-    const settings = await stores.settings.get();
-    const accessToken = await stores.accessToken.get();
+    let followedStreams: HelixStream[] = [];
+    let filteredStreams: HelixStream[] = [];
 
-    periodInMinutes = settings.general.refreshInterval;
-
-    if (accessToken) {
+    try {
       currentUser = await getCurrentUser();
 
       if (currentUser) {
@@ -47,17 +46,13 @@ async function refresh(withNotifications: boolean) {
       if (withNotifications) {
         sendStreamNotifications(await filterNewStreams(filteredStreams));
       }
-    }
-  } catch {} // eslint-disable-line no-empty
+    } catch {} // eslint-disable-line no-empty
 
-  browser.alarms.create("refresh", {
-    periodInMinutes,
-  });
+    stores.currentUser.set(currentUser);
+    stores.followedStreams.set(followedStreams);
 
-  refreshActionBadge(!!currentUser, filteredStreams.length);
-
-  stores.currentUser.set(currentUser);
-  stores.followedStreams.set(followedStreams);
+    refreshActionBadge(!!currentUser, filteredStreams.length);
+  }
 }
 
 async function checkAlarm() {

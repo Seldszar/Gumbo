@@ -81,6 +81,12 @@ async function paginate<T>(path: string, params?: Dictionary<unknown>): Promise<
 }
 
 export async function getCurrentUser() {
+  const accessToken = await stores.accessToken.get();
+
+  if (accessToken == null) {
+    return null;
+  }
+
   return get(await request<HelixUser>("users"), "data.0", null);
 }
 
