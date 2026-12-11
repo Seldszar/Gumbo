@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.22.1](https://github.com/Seldszar/Gumbo/compare/v1.22.0...v1.22.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* muted users ([3a46ea3](https://github.com/Seldszar/Gumbo/commit/3a46ea3f54821adeb27746b693d5f48433555e6e)), closes [#253](https://github.com/Seldszar/Gumbo/issues/253)
+* skip refresh when offline ([2f9da41](https://github.com/Seldszar/Gumbo/commit/2f9da41aa0812c6558d0be5694acbf1200bbbf06)), closes [#252](https://github.com/Seldszar/Gumbo/issues/252)
+
 ## [1.22.0](https://github.com/Seldszar/Gumbo/compare/v1.21.6...v1.22.0) (2026-10-11)
 
 
