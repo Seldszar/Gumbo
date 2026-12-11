@@ -4,7 +4,7 @@ import { ReactElement, useMemo } from "react";
 import { openUrl, t, template } from "~/common/helpers";
 import { HelixUser } from "~/common/types";
 
-import { useCollections, useSettings } from "~/browser/hooks";
+import { useCollections, useMutedUsers, useSettings } from "~/browser/hooks";
 
 import DropdownMenu, { DropdownMenuItemProps } from "../DropdownMenu";
 
@@ -20,6 +20,7 @@ function UserDropdown(props: UserDropdownProps) {
 
   const [settings] = useSettings();
   const [collections, { toggleCollectionItem }] = useCollections("user");
+  const [mutedUsers, { toggle }] = useMutedUsers();
 
   const {
     dropdownMenu: { customActions },
@@ -27,6 +28,12 @@ function UserDropdown(props: UserDropdownProps) {
 
   const items = useMemo(() => {
     const result = new Array<DropdownMenuItemProps>(
+      {
+        type: "checkbox",
+        title: t("optionValue_muteChannel"),
+        checked: mutedUsers.includes(user.id),
+        onChange: () => toggle(user.id),
+      },
       {
         type: "normal",
         title: t("optionValue_openChannel"),

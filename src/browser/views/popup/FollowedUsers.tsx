@@ -11,6 +11,7 @@ import {
   useFollowedChannels,
   useFollowedStreams,
   useFollowedUserState,
+  useMutedUsers,
   useUsersByID,
 } from "~/browser/hooks";
 
@@ -42,6 +43,10 @@ function ChildComponent(props: ChildComponentProps) {
   const { followedUserState, searchQuery } = props;
 
   const [followedStreams] = useFollowedStreams({
+    suspense: true,
+  });
+
+  const [mutedUsers] = useMutedUsers({
     suspense: true,
   });
 
@@ -102,8 +107,9 @@ function ChildComponent(props: ChildComponentProps) {
             <UserCard
               key={item.id}
               onNewCollection={() => createCollection([item.id])}
-              isRerun={item.isRerun}
               isLive={item.isLive}
+              isMuted={mutedUsers.includes(item.id)}
+              isRerun={item.isRerun}
               user={item}
             >
               <FollowingSince>

@@ -24,8 +24,9 @@ const StyledDropdownButton = styled(DropdownButton)`
 `;
 
 export interface WrapperProps {
-  isRerun?: boolean;
   isLive?: boolean;
+  isMuted?: boolean;
+  isRerun?: boolean;
 }
 
 const Wrapper = styled(Card)<WrapperProps>`
@@ -48,12 +49,15 @@ const Wrapper = styled(Card)<WrapperProps>`
   :hover ${StyledDropdownButton} {
     ${tw`visible`}
   }
+
+  ${(props) => props.isMuted && tw`opacity-50`}
 `;
 
 export interface UserCardProps {
   children?: ReactNode;
-  isRerun?: boolean;
   isLive?: boolean;
+  isMuted?: boolean;
+  isRerun?: boolean;
   user: HelixUser;
 
   onNewCollection?(): void;
@@ -68,6 +72,7 @@ function UserCard(props: UserCardProps) {
     <Anchor to={defaultAction}>
       <Wrapper
         isLive={props.isLive}
+        isMuted={props.isMuted}
         isRerun={props.isRerun}
         title={<ChannelName login={user.login} name={user.displayName} />}
         subtitle={
